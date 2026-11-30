@@ -58,12 +58,11 @@ export default function Header() {
               </NavLink>
             )}
 
-            {user && (
+           
               <NavLink to="/my-orders" className={navLinkClass}>
                 Mes commandes
               </NavLink>
-            )}
-
+          
             {!user && !loading && (
               <a
                 href="/#vendeuse"
@@ -157,7 +156,6 @@ export default function Header() {
                 </NavLink>
               )}
 
-              {user && (
                 <NavLink
                   to="/my-orders"
                   onClick={closeMobileMenu}
@@ -165,7 +163,6 @@ export default function Header() {
                 >
                   Mes commandes
                 </NavLink>
-              )}
 
               {!user && !loading && (
                 <a

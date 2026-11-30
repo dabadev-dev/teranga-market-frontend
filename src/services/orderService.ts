@@ -78,6 +78,19 @@ export async function getOrders(): Promise<Order[]> {
   return response.data;
 }
 
+
+export async function getGuestOrders(
+  telephone: string
+): Promise<Order[]> {
+  const response = await api.post<Order[]>(
+    "/orders/guest/lookup-by-phone",
+    { telephone }
+  );
+
+  return response.data;
+}
+
+
 // Récupérer les commandes de la vendeuse
 export async function getSellerOrders(): Promise<SellerOrder[]> {
   const response = await api.get<SellerOrder[]>("/orders/seller");

@@ -273,97 +273,111 @@ function Checkout() {
             </section>
 
             {/* Mode de paiement */}
-            <section className="rounded-2xl bg-white p-6 shadow-sm">
-              <div className="mb-6 flex items-center gap-3">
-                <div className="rounded-full bg-yellow-100 p-2">
-                  <CreditCard className="h-5 w-5 text-yellow-700" />
-                </div>
+            
+<section className="rounded-2xl bg-white p-6 shadow-sm">
+  <div className="mb-6 flex items-center gap-3">
+    <div className="rounded-full bg-yellow-100 p-2">
+      <CreditCard className="h-5 w-5 text-yellow-700" />
+    </div>
 
-                <div>
-                  <h2 className="text-lg font-bold text-gray-900">
-                    Mode de paiement
-                  </h2>
+    <div>
+      <h2 className="text-lg font-bold text-gray-900">
+        Mode de paiement
+      </h2>
+      <p className="text-sm text-gray-500">
+        Choisissez votre mode de paiement.
+      </p>
+    </div>
+  </div>
 
-                  <p className="text-sm text-gray-500">
-                    Choisissez votre mode de paiement.
-                  </p>
-                </div>
-              </div>
+  <div className="space-y-3">
+    {/* WAVE */}
+    <label className="flex cursor-not-allowed items-center gap-4 rounded-xl border border-gray-200 bg-gray-50 p-4 opacity-70">
+      <input
+        type="radio"
+        name="payment"
+        value="wave"
+        disabled
+        checked={false}
+        className="h-4 w-4"
+      />
 
-              <div className="space-y-3">
-                <label
-                  className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
-                    paymentMethod === "wave"
-                      ? "border-green-700 bg-green-50"
-                      : "border-gray-200 hover:border-green-300"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="payment"
-                    value="wave"
-                    disabled
-                    checked={paymentMethod === "wave"}
-                    onChange={() => setPaymentMethod("wave")}
-                    className="h-4 w-4 accent-green-800 cursor-not-allowed opacity-50"
-                  />
+      <div className="flex-1">
+        <p className="font-semibold text-gray-900">Wave</p>
+        <p className="text-sm text-gray-500">
+          Paiement mobile
+        </p>
+      </div>
 
-                  <div className="flex-1">
-                    <p className="font-semibold text-gray-900">Wave</p>
-                    <p className="text-sm text-gray-500">Paiement mobile</p>
-                  </div>
-                </label>
+      <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700">
+        Bientôt disponible
+      </span>
+    </label>
 
-                <label
-                  className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
-                    paymentMethod === "orange_money"
-                      ? "border-green-700 bg-green-50"
-                      : "border-gray-200 hover:border-green-300"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="payment"
-                    value="orange_money"
-                    disabled
-                    checked={paymentMethod === "orange_money"}
-                    onChange={() => setPaymentMethod("orange_money")}
-                    className="h-4 w-4 accent-green-800 cursor-not-allowed opacity-50"
-                  />
+    {/* ORANGE MONEY */}
+    <label className="flex cursor-not-allowed items-center gap-4 rounded-xl border border-gray-200 bg-gray-50 p-4 opacity-70">
+      <input
+        type="radio"
+        name="payment"
+        value="orange_money"
+        disabled
+        checked={false}
+        className="h-4 w-4"
+      />
 
-                  <div className="flex-1">
-                    <p className="font-semibold text-gray-900">Orange Money</p>
-                    <p className="text-sm text-gray-500">Paiement mobile</p>
-                  </div>
-                </label>
+      <div className="flex-1">
+        <p className="font-semibold text-gray-900">
+          Orange Money
+        </p>
+        <p className="text-sm text-gray-500">
+          Paiement mobile
+        </p>
+      </div>
 
-                <label
-                  className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
-                    paymentMethod === "cash"
-                      ? "border-green-700 bg-green-50"
-                      : "border-gray-200 hover:border-green-300"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="payment"
-                    value="cash"
-                    checked={paymentMethod === "cash"}
-                    onChange={() => setPaymentMethod("cash")}
-                    className="h-4 w-4 accent-green-800"
-                  />
+      <span className="rounded-full bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700">
+        Bientôt disponible
+      </span>
+    </label>
 
-                  <div className="flex-1">
-                    <p className="font-semibold text-gray-900">
-                      Paiement à la livraison
-                    </p>
-                    <p className="text-sm text-gray-500">
-                      Payez lors de la réception.
-                    </p>
-                  </div>
-                </label>
-              </div>
-            </section>
+    {/* PAIEMENT À LA LIVRAISON */}
+    <label
+      className={`flex cursor-pointer items-center gap-4 rounded-xl border p-4 transition ${
+        paymentMethod === "cash"
+          ? "border-green-700 bg-green-50"
+          : "border-gray-200 hover:border-green-300"
+      }`}
+    >
+      <input
+        type="radio"
+        name="payment"
+        value="cash"
+        checked={paymentMethod === "cash"}
+        onChange={() => setPaymentMethod("cash")}
+        className="h-4 w-4 accent-green-800"
+      />
+
+      <div className="flex-1">
+        <p className="font-semibold text-gray-900">
+          Paiement à la livraison
+        </p>
+        <p className="text-sm text-gray-500">
+          Payez lors de la réception de votre commande.
+        </p>
+      </div>
+
+      <span className="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+        Disponible
+      </span>
+    </label>
+  </div>
+
+  <p className="mt-4 rounded-xl bg-yellow-50 p-3 text-sm text-yellow-800">
+    <strong>Information :</strong> Les paiements Wave et Orange Money
+    seront bientôt disponibles. Pour le moment, seul le paiement
+    à la livraison est accepté.
+  </p>
+</section>
+
           </div>
 
           {/* Résumé de la commande */}
