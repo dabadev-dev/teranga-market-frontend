@@ -67,6 +67,16 @@ export default function Footer() {
                   Connexion
                 </Link>
               </li>
+              <li>
+                <Link to="/register" className="hover:text-yellow-600">
+                  Créer un compte
+                </Link>
+              </li>
+              <li>
+                <Link to="/my-orders" className="hover:text-yellow-600">
+                  Mes commandes
+                </Link>
+              </li>
             </ul>
           </div>
 
