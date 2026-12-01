@@ -352,7 +352,7 @@ export default function Home() {
       </section>
 
       {/* DEVENIR VENDEUSE */}
-      <section id="vendeuse" className="bg-green-300 py-20">
+      <section id="vendeuse" className="bg-yellow-200 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="overflow-hidden rounded-3xl bg-green-900 px-6 py-12 sm:px-10 lg:px-16">
             <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto]">
