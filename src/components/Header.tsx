@@ -1,3 +1,4 @@
+
 import { Link, NavLink } from "react-router-dom";
 import { ShoppingCart, UserRound, Menu, X, LogOut } from "lucide-react";
 import { useState } from "react";
@@ -12,6 +13,10 @@ export default function Header() {
   const { user, logout, loading } = useAuth();
 
   const isSeller = user?.role === "VENDEUSE" && user?.statut === "APPROUVEE";
+
+  // Mes commandes est visible pour les visiteurs et les clients uniquement
+  const canSeeMyOrders =
+    !loading && user?.role !== "VENDEUSE" && user?.role !== "ADMIN";
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     `transition-colors duration-200 ${
@@ -58,11 +63,12 @@ export default function Header() {
               </NavLink>
             )}
 
-           
+            {canSeeMyOrders && (
               <NavLink to="/my-orders" className={navLinkClass}>
                 Mes commandes
               </NavLink>
-          
+            )}
+
             {!user && !loading && (
               <a
                 href="/#vendeuse"
@@ -156,6 +162,7 @@ export default function Header() {
                 </NavLink>
               )}
 
+              {canSeeMyOrders && (
                 <NavLink
                   to="/my-orders"
                   onClick={closeMobileMenu}
@@ -163,6 +170,7 @@ export default function Header() {
                 >
                   Mes commandes
                 </NavLink>
+              )}
 
               {!user && !loading && (
                 <a
@@ -172,6 +180,16 @@ export default function Header() {
                 >
                   Devenir vendeuse
                 </a>
+              )}
+
+              {user?.role === "ADMIN" && (
+                <NavLink
+                  to="/dashboard/admin"
+                  onClick={closeMobileMenu}
+                  className={navLinkClass}
+                >
+                  Administration
+                </NavLink>
               )}
 
               <div className="border-t border-gray-100 pt-4">
