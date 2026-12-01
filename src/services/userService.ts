@@ -1,3 +1,4 @@
+
 import api from "./api";
 
 export interface User {
@@ -7,7 +8,7 @@ export interface User {
   telephone?: string;
   adresse?: string;
   role: "CLIENT" | "VENDEUSE" | "ADMIN";
-  statut: "EN_ATTENTE" | "APPROUVEE" | "REFUSEE";
+  statut: "EN_ATTENTE" | "APPROUVEE" | "REFUSEE" | "BLOQUEE";
   createdAt?: string;
   updatedAt?: string;
 }
