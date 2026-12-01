@@ -40,6 +40,12 @@ export interface Order {
   total: number | string;
   statut: OrderStatus;
   userId: number;
+  user?: {
+    id: number;
+    nom: string;
+    telephone: string;
+    adresse: string;
+  };
   items: OrderItem[];
   sellerOrders?: SellerOrder[];
   createdAt?: string;
@@ -77,7 +83,6 @@ export async function getOrders(): Promise<Order[]> {
   const response = await api.get<Order[]>("/orders");
   return response.data;
 }
-
 
 export async function getGuestOrders(
   telephone: string

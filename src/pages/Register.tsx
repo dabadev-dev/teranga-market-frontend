@@ -101,7 +101,7 @@ const Register = () => {
 
           <div className="relative z-10 flex flex-col justify-between w-full p-12 xl:p-16">
             <div>
-              <Link to="/" className="inline-flex items-center">
+              <Link to="/" className="inline-flex items-center bg-white/70 h-30 rounded-lg">
                 <img
                 src="/images/logo.png"
                 alt="TerangaMarket"

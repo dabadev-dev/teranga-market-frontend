@@ -7,9 +7,6 @@ import {
   Loader2,
   Lock,
   Mail,
-  MapPin,
-  ShoppingBag,
-  Users,
 } from "lucide-react";
 
 import { useAuth } from "../context/AuthContext";
@@ -87,7 +84,7 @@ export default function Login() {
           <div className="relative z-10 flex flex-col justify-between w-full p-12 xl:p-16">
             {/* Logo */}
             <div>
-              <Link to="/" className="inline-flex items-center">
+              <Link to="/" className="inline-flex items-center bg-white/70 h-30 rounded-lg">
                 <img
                     src="/images/logo.png"
                     alt="TerangaMarket"
@@ -106,56 +103,7 @@ export default function Login() {
                 Votre marché local,
                 <span className="text-yellow-400"> directement en ligne.</span>
               </h1>
-
-              <p className="text-green-100 text-lg leading-relaxed mt-6">
-                Découvrez les produits proposés par des femmes entrepreneures
-                sénégalaises et soutenez leur savoir-faire local.
-              </p>
-
-              {/* Avantages */}
-              <div className="space-y-5 mt-10">
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center">
-                    <ShoppingBag size={22} className="text-yellow-400" />
-                  </div>
-
-                  <div>
-                    <p className="font-semibold">Achetez des produits locaux</p>
-
-                    <p className="text-sm text-green-200">
-                      Retrouvez vos produits préférés au même endroit.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center">
-                    <Users size={22} className="text-yellow-400" />
-                  </div>
-
-                  <div>
-                    <p className="font-semibold">Soutenez nos entrepreneures</p>
-
-                    <p className="text-sm text-green-200">
-                      Donnez plus de visibilité au travail des femmes.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center">
-                    <MapPin size={22} className="text-yellow-400" />
-                  </div>
-
-                  <div>
-                    <p className="font-semibold">Le savoir-faire sénégalais</p>
-
-                    <p className="text-sm text-green-200">
-                      Mil, maïs, noix de cajou et autres produits locaux.
-                    </p>
-                  </div>
-                </div>
-              </div>
+              
             </div>
 
             <p className="text-green-300 text-sm">
