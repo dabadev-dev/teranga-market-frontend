@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { CheckCircle, ShoppingBag, ArrowRight } from "lucide-react";
+import { CheckCircle, ShoppingBag, } from "lucide-react";
 
 interface OrderConfirmationState {
   orderId?: number;
@@ -42,16 +42,6 @@ export default function OrderConfirmation() {
           )}
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            {orderId && (
-              <Link
-                to={`/orders/${orderId}`}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-900 px-6 py-3 font-semibold text-white transition hover:bg-green-800"
-              >
-                Voir ma commande
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            )}
-
             <Link
               to="/products"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-green-900 px-6 py-3 font-semibold text-green-900 transition hover:bg-green-50"
