@@ -88,7 +88,7 @@ const AdminLayout = () => {
         >
           <div className="flex items-center justify-between border-b border-white/10 px-6 py-6">
             <Link
-              to="/dashboard/admin"
+              to="/"
               onClick={closeMenu}
               className="flex items-center gap-3 text-xl font-bold"
             >
@@ -139,12 +139,12 @@ const AdminLayout = () => {
 
           <div className="border-t border-white/10 p-4">
             <Link
-              to="/"
+              to="/login"
               onClick={closeMenu}
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-green-100 transition hover:bg-white/10"
             >
               <LogOut size={19} />
-              Retour à la boutique
+              Déconnexion
             </Link>
           </div>
         </aside>
